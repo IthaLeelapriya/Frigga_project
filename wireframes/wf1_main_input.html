@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Wireframe 1 — Main Blast-Radius Screen &amp; Input Controls (Proposed Design)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', -apple-system, sans-serif; }
+  body { background: #14171c; color: #d4d4d4; padding: 18px; }
+  .banner { background: #2d2412; border: 1px dashed #d99b26; color: #f5c96b; padding: 8px 14px; font-size: 12px; font-weight: 600; border-radius: 6px; margin-bottom: 12px; display: flex; justify-content: space-between; }
+  .vscode { display: grid; grid-template-columns: 48px 340px 1fr; height: 610px; border: 1px solid #30363d; border-radius: 8px; overflow: hidden; background: #1e1e1e; }
+  .activity { background: #181818; border-right: 1px solid #2b2b2b; display: flex; flex-direction: column; align-items: center; padding: 12px 0; gap: 14px; }
+  .act-icon { width: 30px; height: 30px; border-radius: 6px; border: 1px solid #3b3b3b; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #8b949e; }
+  .act-icon.active { border-color: #58a6ff; background: #1f334d; color: #fff; font-weight: 700; }
+  .sidebar { background: #222428; border-right: 1px solid #2f333a; display: flex; flex-direction: column; padding: 12px; gap: 12px; }
+  .sb-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #333842; padding-bottom: 8px; }
+  .sb-title { font-size: 12px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #e6edf3; }
+  .pill-row { display: flex; gap: 4px; flex-wrap: wrap; }
+  .tool-pill { font-size: 10px; padding: 3px 7px; border-radius: 4px; border: 1px solid #3d444d; color: #9ea7b3; background: #1b1d21; }
+  .tool-pill.active { border-color: #58a6ff; color: #58a6ff; background: #172638; font-weight: 600; }
+  .card { background: #1a1c20; border: 1px solid #333842; border-radius: 6px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .label { font-size: 11px; color: #8b949e; font-weight: 600; }
+  .input-box { background: #121417; border: 1px solid #3d444d; border-radius: 4px; padding: 7px 9px; font-size: 12px; color: #e6edf3; font-family: Consolas, monospace; }
+  .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+  .seg-btn { text-align: center; padding: 5px; font-size: 11px; border: 1px solid #3d444d; border-radius: 4px; color: #9ea7b3; background: #16181c; }
+  .seg-btn.sel { border-color: #58a6ff; background: #1a2d44; color: #fff; font-weight: 600; }
+  .toggle-row { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: #c9d1d9; }
+  .toggle { width: 30px; height: 16px; border-radius: 10px; background: #2f81f7; position: relative; }
+  .toggle::after { content: ''; width: 12px; height: 12px; border-radius: 50%; background: #fff; position: absolute; right: 2px; top: 2px; }
+  .btn-primary { background: #2f81f7; color: #fff; border: none; border-radius: 5px; padding: 8px 12px; font-size: 12px; font-weight: 600; text-align: center; }
+  .hint { font-size: 11px; color: #8b949e; line-height: 1.4; }
+  .editor { display: flex; flex-direction: column; background: #1b1d21; }
+  .tabs { height: 34px; background: #181a1e; border-bottom: 1px solid #2b2f36; display: flex; align-items: center; padding: 0 12px; gap: 12px; font-size: 12px; }
+  .tab.active { color: #fff; border-bottom: 2px solid #58a6ff; padding: 7px 4px; }
+  .code-area { padding: 18px; font-family: Consolas, monospace; font-size: 12px; line-height: 1.65; color: #adbac7; position: relative; flex: 1; }
+  .highlight-line { background: #263549; border-left: 3px solid #58a6ff; padding: 2px 6px; margin: 2px -6px; color: #fff; }
+  .ctx-menu { position: absolute; left: 230px; top: 130px; width: 255px; background: #25282e; border: 1px solid #454c56; border-radius: 6px; box-shadow: 0 8px 24px rgba(0,0,0,0.5); padding: 6px 0; font-family: 'Segoe UI', sans-serif; font-size: 12px; }
+  .ctx-item { padding: 6px 12px; color: #c9d1d9; }
+  .ctx-item.focus { background: #2f81f7; color: #fff; font-weight: 600; }
+  .ctx-sep { border-top: 1px solid #363c44; margin: 4px 0; }
+</style>
+</head>
+<body>
+  <div class="banner">
+    <span>PROPOSED UI WIREFRAME 1 OF 4 — MAIN SCREEN &amp; INPUT CONTROLS (LOW-FIDELITY)</span>
+    <span>NOT AN EXISTING CODEZERO SCREENSHOT</span>
+  </div>
+  <div class="vscode">
+    <div class="activity">
+      <div class="act-icon">EXP</div>
+      <div class="act-icon">SRC</div>
+      <div class="act-icon active">C0</div>
+      <div class="act-icon">EXT</div>
+    </div>
+    <div class="sidebar">
+      <div class="sb-header">
+        <span class="sb-title">CodeZero Workspace</span>
+        <span style="font-size:10px;color:#58a6ff;">spring-petclinic</span>
+      </div>
+      <div class="pill-row">
+        <span class="tool-pill">Git Tree</span>
+        <span class="tool-pill">Graph</span>
+        <span class="tool-pill">Functions</span>
+        <span class="tool-pill active">Impact</span>
+        <span class="tool-pill">Tasks</span>
+        <span class="tool-pill">Chat</span>
+      </div>
+      <div class="card">
+        <span class="label">ANALYSIS TARGET MODE</span>
+        <div class="seg">
+          <div class="seg-btn sel">Symbol</div>
+          <div class="seg-btn">File</div>
+          <div class="seg-btn">Git Diff</div>
+        </div>
+        <span class="label" style="margin-top:4px;">SELECTED TARGET</span>
+        <div class="input-box">PetValidator.MAX_NAME_LENGTH</div>
+        <span class="hint">Source: src/main/java/.../owner/PetValidator.java:36</span>
+      </div>
+      <div class="card">
+        <span class="label">TRAVERSAL SCOPE &amp; FILTERS</span>
+        <div class="seg">
+          <div class="seg-btn">1-Hop</div>
+          <div class="seg-btn sel">2-Hop (Default)</div>
+          <div class="seg-btn">Full</div>
+        </div>
+        <div class="toggle-row"><span>Include Cross-Repo Edges</span><div class="toggle"></div></div>
+        <div class="toggle-row"><span>Include Tests &amp; Configs/SQL</span><div class="toggle"></div></div>
+      </div>
+      <div class="btn-primary">Analyze Blast Radius (Ctrl+Alt+B)</div>
+      <div class="card" style="margin-top:auto;">
+        <span class="label">RECENT IMPACT CHECKS</span>
+        <span class="hint">• Owner.getPet(String, boolean) — 9 items<br>• OwnerController.processFindForm — 6 items</span>
+      </div>
+    </div>
+    <div class="editor">
+      <div class="tabs">
+        <span class="tab active">PetValidator.java</span>
+        <span style="color:#8b949e;">PetController.java</span>
+        <span style="color:#8b949e;">schema.sql</span>
+      </div>
+      <div class="code-area">
+        <div>32  public class PetValidator implements Validator {</div>
+        <div>33      private static final String REQUIRED = "required";</div>
+        <div class="highlight-line">36      private static final int MAX_NAME_LENGTH = 30;</div>
+        <div>38      @Override</div>
+        <div>39      public void validate(Object obj, Errors errors) {</div>
+        <div>40          Pet pet = (Pet) obj;</div>
+        <div>46          else if (name.length() &gt; MAX_NAME_LENGTH) {</div>
+        <div>47              errors.rejectValue("name", "size", ...);</div>
+        <div>48          }</div>
+        <div>49      }</div>
+        <div class="ctx-menu">
+          <div class="ctx-item">Go to Definition</div>
+          <div class="ctx-item">Find All References</div>
+          <div class="ctx-sep"></div>
+          <div class="ctx-item">CodeZero: Trace in Functions</div>
+          <div class="ctx-item focus">CodeZero: Analyze Blast Radius</div>
+          <div class="ctx-item">CodeZero: Ask Chat About Symbol</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

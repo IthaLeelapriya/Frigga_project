@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Wireframe 4 — Empty, Unindexed &amp; Truncation States (Proposed Design)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', -apple-system, sans-serif; }
+  body { background: #14171c; color: #d4d4d4; padding: 18px; }
+  .banner { background: #2d2412; border: 1px dashed #d99b26; color: #f5c96b; padding: 8px 14px; font-size: 12px; font-weight: 600; border-radius: 6px; margin-bottom: 14px; display: flex; justify-content: space-between; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; height: 520px; }
+  .panel { background: #222428; border: 1px solid #333842; border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+  .panel-title { font-size: 11px; font-weight: 700; text-transform: uppercase; color: #8b949e; border-bottom: 1px solid #333842; padding-bottom: 8px; }
+  .box { border-radius: 6px; padding: 14px; text-align: center; display: flex; flex-direction: column; gap: 8px; align-items: center; justify-content: center; flex: 1; }
+  .empty { background: #191b1f; border: 1px dashed #3d444d; }
+  .warn { background: #282115; border: 1px solid #d29922; }
+  .err { background: #28191b; border: 1px solid #f85149; }
+  .icon { width: 38px; height: 38px; border-radius: 50%; border: 1px solid #484f58; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; }
+  .btn { background: #2f81f7; color: #fff; padding: 7px 12px; border-radius: 5px; font-size: 11px; font-weight: 600; }
+  .btn-sec { background: #2b3038; color: #e6edf3; border: 1px solid #3d444d; padding: 6px 10px; border-radius: 5px; font-size: 11px; width: 100%; text-align: left; }
+  p { font-size: 11.5px; color: #9ea7b3; line-height: 1.45; }
+  h3 { font-size: 13px; color: #e6edf3; }
+</style>
+</head>
+<body>
+  <div class="banner">
+    <span>PROPOSED UI WIREFRAME 4 OF 4 — EMPTY, UNINDEXED &amp; HIGH-FAN-OUT ERROR STATES (LOW-FIDELITY)</span>
+    <span>NOT AN EXISTING CODEZERO SCREENSHOT</span>
+  </div>
+  <div class="grid">
+    <div class="panel">
+      <div class="panel-title">State A: Empty / No Target Selected</div>
+      <div class="box empty">
+        <div class="icon">◎</div>
+        <h3>Select a Symbol, File, or Diff</h3>
+        <p>Right-click any method or class in your editor and choose <strong>CodeZero: Analyze Blast Radius</strong>, or pick a suggested entry point below:</p>
+        <div class="btn-sec">→ OwnerController.processFindForm()</div>
+        <div class="btn-sec">→ Owner.addVisit(Integer, Visit)</div>
+        <div class="btn-sec">→ Analyze Uncommitted Git Diff (0 files)</div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-title">State B: Repo Not Indexed / Drift Detected</div>
+      <div class="box err">
+        <div class="icon" style="border-color:#f85149;color:#f85149;">!</div>
+        <h3>Cross-Repo Index Unavailable</h3>
+        <p>Local AST callers are ready, but organization cross-repo edges could not be queried because <strong>spring-petclinic</strong> has pending indexing or local branch drift (4 modified files).</p>
+        <div class="btn">Run Local Re-Index Now</div>
+        <p style="font-size:10px;">Showing partial local-only results is available while indexing completes.</p>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-title">State C: High Fan-Out / Dynamic Reflection Cap</div>
+      <div class="box warn">
+        <div class="icon" style="border-color:#d29922;color:#e3b341;">⚠</div>
+        <h3>High Fan-Out Detected (140+ Callers)</h3>
+        <p>Target <strong>BaseEntity.getId()</strong> exceeds the 50-node graph cap. Output truncated to <strong>1-Hop Direct Callers</strong> and grouped by package to keep the sub-graph readable.</p>
+        <div class="btn" style="background:#9e6a03;">Expand Full Tree (List View Only)</div>
+        <p style="font-size:10px;">Note: Dynamic Spring proxies / reflection calls are marked as heuristic.</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

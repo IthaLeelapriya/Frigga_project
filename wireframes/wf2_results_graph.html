@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Wireframe 2 — Results Screen &amp; Focused Sub-Graph (Proposed Design)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', -apple-system, sans-serif; }
+  body { background: #14171c; color: #d4d4d4; padding: 18px; }
+  .banner { background: #2d2412; border: 1px dashed #d99b26; color: #f5c96b; padding: 8px 14px; font-size: 12px; font-weight: 600; border-radius: 6px; margin-bottom: 12px; display: flex; justify-content: space-between; }
+  .vscode { display: grid; grid-template-columns: 48px 360px 1fr; height: 610px; border: 1px solid #30363d; border-radius: 8px; overflow: hidden; background: #1e1e1e; }
+  .activity { background: #181818; border-right: 1px solid #2b2b2b; display: flex; flex-direction: column; align-items: center; padding: 12px 0; gap: 14px; }
+  .act-icon { width: 30px; height: 30px; border-radius: 6px; border: 1px solid #3b3b3b; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #8b949e; }
+  .act-icon.active { border-color: #58a6ff; background: #1f334d; color: #fff; font-weight: 700; }
+  .sidebar { background: #222428; border-right: 1px solid #2f333a; display: flex; flex-direction: column; padding: 12px; gap: 10px; }
+  .summary { background: #2a1c1e; border: 1px solid #f85149; border-radius: 6px; padding: 9px 10px; display: flex; justify-content: space-between; align-items: center; }
+  .risk-badge { background: #da3633; color: #fff; font-size: 10px; font-weight: 700; padding: 3px 7px; border-radius: 4px; }
+  .tier { background: #1a1c20; border: 1px solid #333842; border-radius: 6px; padding: 8px 10px; }
+  .tier-head { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; color: #e6edf3; margin-bottom: 5px; }
+  .tier-item { font-size: 11px; color: #b1bac4; padding: 3px 0; border-top: 1px solid #262a30; display: flex; justify-content: space-between; }
+  .tag { font-size: 9px; padding: 1px 5px; border-radius: 3px; border: 1px solid #3d444d; color: #8b949e; }
+  .tag.warn { border-color: #d29922; color: #e3b341; }
+  .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: auto; }
+  .btn-primary { background: #2f81f7; color: #fff; border-radius: 5px; padding: 8px; font-size: 11px; font-weight: 600; text-align: center; }
+  .btn-sec { background: #2b3038; color: #e6edf3; border: 1px solid #3d444d; border-radius: 5px; padding: 8px; font-size: 11px; text-align: center; }
+  .graph-pane { background: #17191d; display: flex; flex-direction: column; }
+  .graph-top { height: 38px; border-bottom: 1px solid #2b2f36; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; font-size: 12px; }
+  .canvas { flex: 1; position: relative; padding: 24px; }
+  .node { position: absolute; border-radius: 6px; padding: 8px 11px; font-size: 11px; border: 1px solid; width: 170px; background: #20242b; }
+  .node-target { left: 45px; top: 225px; border-color: #f85149; background: #2d1b1e; }
+  .node-t1 { left: 280px; top: 85px; border-color: #58a6ff; }
+  .node-t1b { left: 280px; top: 225px; border-color: #58a6ff; }
+  .node-t3 { left: 520px; top: 140px; border-color: #3fb950; }
+  .node-t4 { left: 280px; top: 380px; border-color: #d29922; border-style: dashed; }
+  .node-t4b { left: 520px; top: 380px; border-color: #d29922; border-style: dashed; }
+  .node small { display: block; color: #8b949e; font-size: 10px; margin-top: 2px; }
+  svg.edges { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .legend { position: absolute; bottom: 14px; right: 14px; background: #1e2127; border: 1px solid #333842; border-radius: 6px; padding: 8px 12px; font-size: 10px; display: flex; gap: 12px; }
+</style>
+</head>
+<body>
+  <div class="banner">
+    <span>PROPOSED UI WIREFRAME 2 OF 4 — IMPACT RESULTS TREE &amp; FOCUSED SUB-GRAPH (LOW-FIDELITY)</span>
+    <span>NOT AN EXISTING CODEZERO SCREENSHOT</span>
+  </div>
+  <div class="vscode">
+    <div class="activity">
+      <div class="act-icon">EXP</div>
+      <div class="act-icon">SRC</div>
+      <div class="act-icon active">C0</div>
+      <div class="act-icon">EXT</div>
+    </div>
+    <div class="sidebar">
+      <div class="summary">
+        <div>
+          <div style="font-size:12px;font-weight:700;color:#fff;">PetValidator.MAX_NAME_LENGTH</div>
+          <div style="font-size:10px;color:#f0b2b0;">9 impacted artifacts across 3 layers</div>
+        </div>
+        <span class="risk-badge">HIGH RISK</span>
+      </div>
+      <div class="tier">
+        <div class="tier-head"><span>Tier 1: Direct Code Callers</span><span>3</span></div>
+        <div class="tier-item"><span>PetValidator.validate()</span><span class="tag">owner</span></div>
+        <div class="tier-item"><span>PetController.initPetBinder()</span><span class="tag">owner</span></div>
+        <div class="tier-item"><span>PetController.processCreationForm()</span><span class="tag">owner</span></div>
+      </div>
+      <div class="tier">
+        <div class="tier-head"><span>Tier 2: Cross-Repo / Inferred</span><span>1</span></div>
+        <div class="tier-item"><span>No external repo consumers found</span><span class="tag">local</span></div>
+      </div>
+      <div class="tier">
+        <div class="tier-head"><span>Tier 3: Affected Test Suites</span><span>3</span></div>
+        <div class="tier-item"><span>PetValidatorTests.java</span><span class="tag">unit</span></div>
+        <div class="tier-item"><span>PetControllerTests.java</span><span class="tag">WebMvcTest</span></div>
+        <div class="tier-item"><span>ClinicServiceTests.java</span><span class="tag">DataJpa</span></div>
+      </div>
+      <div class="tier">
+        <div class="tier-head"><span>Tier 4: Schema, Views &amp; Config</span><span>3</span></div>
+        <div class="tier-item"><span>db/*/schema.sql (pets.name)</span><span class="tag warn">SQL DDL</span></div>
+        <div class="tier-item"><span>createOrUpdatePetForm.html</span><span class="tag warn">Thymeleaf</span></div>
+        <div class="tier-item"><span>messages*.properties</span><span class="tag warn">i18n</span></div>
+      </div>
+      <div class="btn-row">
+        <div class="btn-primary">Attach to Plan / Chat</div>
+        <div class="btn-sec">Export Markdown</div>
+      </div>
+    </div>
+    <div class="graph-pane">
+      <div class="graph-top">
+        <span><strong>Focused Blast-Radius Sub-Graph:</strong> PetValidator.MAX_NAME_LENGTH (Depth: 2 Hops)</span>
+        <span style="color:#8b949e;">Filter: [All Tiers] [Show Direct Only]</span>
+      </div>
+      <div class="canvas">
+        <svg class="edges">
+          <line x1="215" y1="250" x2="280" y2="115" stroke="#58a6ff" stroke-width="2"/>
+          <line x1="215" y1="250" x2="280" y2="250" stroke="#58a6ff" stroke-width="2"/>
+          <line x1="450" y1="115" x2="520" y2="165" stroke="#3fb950" stroke-width="1.8"/>
+          <line x1="450" y1="250" x2="520" y2="175" stroke="#3fb950" stroke-width="1.8"/>
+          <line x1="215" y1="265" x2="280" y2="405" stroke="#d29922" stroke-width="1.8" stroke-dasharray="5,4"/>
+          <line x1="450" y1="405" x2="520" y2="405" stroke="#d29922" stroke-width="1.8" stroke-dasharray="5,4"/>
+        </svg>
+        <div class="node node-target"><strong>TARGET: MAX_NAME_LENGTH</strong><small>PetValidator.java:36</small></div>
+        <div class="node node-t1"><strong>PetValidator.validate()</strong><small>Direct read (Line 46)</small></div>
+        <div class="node node-t1b"><strong>PetController</strong><small>@InitBinder("pet")</small></div>
+        <div class="node node-t3"><strong>PetValidatorTests &amp; PetControllerTests</strong><small>3 test methods matched</small></div>
+        <div class="node node-t4"><strong>db/*/schema.sql</strong><small>Inferred: VARCHAR(30)</small></div>
+        <div class="node node-t4b"><strong>createOrUpdatePetForm.html</strong><small>Inferred: Pet form field</small></div>
+        <div class="legend">
+          <span style="color:#f85149;">■ Target</span>
+          <span style="color:#58a6ff;">— Direct Edge</span>
+          <span style="color:#3fb950;">— Test Coverage</span>
+          <span style="color:#d29922;">--- Inferred / Schema / View</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
